@@ -1,5 +1,15 @@
 4. Integrate Git with Docker for Source-Controlled Application Builds
 
+### Project Structure
+
+program-4/
+│
+├── index.js
+├── package.json
+├── package-lock.json
+├── Dockerfile
+└── README.md
+
 ### Install prerequisites
 
 Make sure you have installed:
@@ -49,12 +59,10 @@ EXPOSE 3000
 CMD ["node", "index.js"]
 
 
+
+### Creation of a New Repo & Getting a PAT
+
 ### Initialize Git Repository
-
-// Login into git with
-
-git config --global user.name "Your Name"
-git config --global user.email "your.email@example.com"
 
 git init
 git add .
@@ -62,6 +70,15 @@ git commit -m "Initial commit - Node.js app with Dockerfile"
 
 ### Push to GitHub (Create a new repo on GitHub)
 
-git remote add origin https://github.com/DeepikaKripanithi/repo-demo.git
+git remote add origin https://github.com/DeepikaKripanithi/demo-program4.git
 git branch -M main
-git push -u origin main
+git push -u origin main (login with username and PAT Password)
+
+
+### Docker Build (demo-program4)
+
+docker build https://github.com/DeepikaKripanithi/demo-program4.git\#main -t program-4
+
+### Docker Run
+
+docker run -d -p 3000:3000 --name demo-container program-4
